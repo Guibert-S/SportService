@@ -50,7 +50,7 @@ public class SportControllerTest {
 
         when(sportRepository.findAll()).thenReturn(sports);
 
-        mockMvc.perform(get("/sports/"))
+        mockMvc.perform(get("/api/sports"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$[0].sportId").value(1))
@@ -67,7 +67,7 @@ public class SportControllerTest {
 
         when(sportRepository.findById(1)).thenReturn(java.util.Optional.of(sport));
 
-        mockMvc.perform(get("/sports/1"))
+        mockMvc.perform(get("/api/sports/1"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.sportId").value(1))
@@ -80,7 +80,7 @@ public class SportControllerTest {
 
         when(sportRepository.save(any(Sport.class))).thenReturn(sport);
 
-        mockMvc.perform(post("/sports/")
+        mockMvc.perform(post("/api/sports/")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(sport)))
                 .andExpect(status().isOk())
@@ -96,7 +96,7 @@ public class SportControllerTest {
         when(sportRepository.findById(1)).thenReturn(java.util.Optional.of(existingSport));
         when(sportRepository.save(any(Sport.class))).thenReturn(updatedSport);
 
-        mockMvc.perform(put("/sports/1")
+        mockMvc.perform(put("/api/sports/1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(updatedSport)))
                 .andExpect(status().isOk())
@@ -110,7 +110,7 @@ public class SportControllerTest {
         when(sportRepository.findById(1)).thenReturn(java.util.Optional.of(sport));
         doNothing().when(sportRepository).delete(sport);
 
-        mockMvc.perform(delete("/sports/1"))
+        mockMvc.perform(delete("/api/sports/1"))
                 .andExpect(status().isOk());
     }
 }
