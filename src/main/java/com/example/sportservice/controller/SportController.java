@@ -3,6 +3,7 @@ package com.example.sportservice.controller;
 import com.example.sportservice.model.Sport;
 import com.example.sportservice.repository.SportRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -50,5 +51,11 @@ public class SportController {
                     return ResponseEntity.ok().build();
                 })
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/byName/{name}")
+    public ResponseEntity<List<Sport>> getSiteByName(@PathVariable("name") String name) {
+        List<Sport> events = sportRepository.findByName(name);
+        return new ResponseEntity<>(events, HttpStatus.OK);
     }
 }
