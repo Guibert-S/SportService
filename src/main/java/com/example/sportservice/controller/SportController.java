@@ -16,7 +16,7 @@ public class SportController {
     @Autowired
     private SportRepository sportRepository;
 
-    @PostMapping()
+    @PostMapping("/")
     public Sport addSport(@RequestBody Sport sport) {
         return sportRepository.save(sport);
     }
